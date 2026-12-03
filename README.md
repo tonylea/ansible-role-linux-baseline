@@ -7,6 +7,7 @@ Base setup for every Linux machine in the homelab:
 - `nano`, `wget` and `iproute2` installed.
 - Timezone `Europe/London` and locale `en_GB.UTF-8`.
 - Time kept by chrony from the UK NTP pool.
+- IPv6 off on every interface.
 - Passwordless sudo for the user Ansible logs in as.
 
 Tested on Debian trixie (Raspberry Pi OS).
@@ -23,7 +24,7 @@ Tested on Debian trixie (Raspberry Pi OS).
 
 ## Requirements
 
-The `community.general` collection, pinned in `requirements.yml`.
+The `ansible.posix` and `community.general` collections, pinned in `requirements.yml`.
 
 ## Usage
 
