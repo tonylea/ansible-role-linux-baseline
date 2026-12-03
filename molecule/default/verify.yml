@@ -93,3 +93,25 @@
     - name: Run sudo as the login user without a password
       ansible.builtin.command: runuser -u deploy -- sudo -n true
       changed_when: false
+
+    - name: Read the kernel's IPv6 settings
+      ansible.builtin.slurp:
+        src: "/proc/sys/net/ipv6/conf/{{ item }}/disable_ipv6"
+      loop: [all, default]
+      register: disable_ipv6
+
+    - name: IPv6 is off
+      ansible.builtin.assert:
+        that: (item.content | b64decode | trim) == "1"
+      loop: "{{ disable_ipv6.results }}"
+      loop_control:
+        label: "{{ item.item }}"
+
+    - name: Read the IPv6 settings applied at boot
+      ansible.builtin.command: grep disable_ipv6 /etc/sysctl.d/90-ipv6.conf
+      register: ipv6_boot
+      changed_when: false
+
+    - name: IPv6 stays off after a reboot
+      ansible.builtin.assert:
+        that: ipv6_boot.stdout_lines | sort == ["net.ipv6.conf.all.disable_ipv6=1", "net.ipv6.conf.default.disable_ipv6=1"]
