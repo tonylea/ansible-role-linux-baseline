@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.1.0](https://github.com/tonylea/ansible-role-linux-baseline/compare/v1.0.1...v1.1.0) (2026-12-03)
+
+### Features
+
+* turn off IPv6 on every interface ([4a925a4](https://github.com/tonylea/ansible-role-linux-baseline/commit/4a925a4bbaab721f3c106a2f7bce6f05f905981a))
+
+### Documentation
+
+* add a contributing guide ([81aa2df](https://github.com/tonylea/ansible-role-linux-baseline/commit/81aa2df86f6f753416297de8bf05ae79797b702a))
+* put each sentence of the README on its own line ([cf14723](https://github.com/tonylea/ansible-role-linux-baseline/commit/cf14723676d31dcdd02a28aaa5c1140bc9c1f275))
+
 ## [1.0.1](https://github.com/tonylea/ansible-role-linux-baseline/compare/v1.0.0...v1.0.1) (2026-11-08)
 
 ### Bug Fixes
