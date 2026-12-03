@@ -27,6 +27,8 @@
     "NOPASSWD",
     "noreply",
     "passwordless",
+    "proc",
+    "procps",
     "rtcsync",
     "runuser",
     "secretlint",
