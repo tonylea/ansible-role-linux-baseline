@@ -90,10 +90,6 @@
         that: item in ansible_facts.packages
       loop: [nano, wget, iproute2]
 
-    - name: Run sudo as the login user without a password
-      ansible.builtin.command: runuser -u deploy -- sudo -n true
-      changed_when: false
-
     - name: Read the kernel's IPv6 settings
       ansible.builtin.slurp:
         src: "/proc/sys/net/ipv6/conf/{{ item }}/disable_ipv6"

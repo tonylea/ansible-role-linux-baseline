@@ -24,16 +24,12 @@
     "islnk",
     "leapsectz",
     "makestep",
-    "NOPASSWD",
     "noreply",
-    "passwordless",
     "proc",
     "procps",
     "rtcsync",
-    "runuser",
     "secretlint",
     "SIGRTMIN",
-    "sudoers",
     "sysv",
     "timedatectl",
     "timesyncd",
@@ -41,7 +37,6 @@
     "tmpfs",
     "tonylea",
     "trixie",
-    "vars",
-    "visudo"
+    "vars"
   ]
 }

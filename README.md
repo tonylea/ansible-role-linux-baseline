@@ -8,7 +8,6 @@ Base setup for every Linux machine in the homelab:
 - Timezone `Europe/London` and locale `en_GB.UTF-8`.
 - Time kept by chrony from the UK NTP pool.
 - IPv6 off on every interface.
-- Passwordless sudo for the user Ansible logs in as.
 
 Tested on Debian trixie (Raspberry Pi OS).
 
@@ -20,7 +19,6 @@ Tested on Debian trixie (Raspberry Pi OS).
 | `linux_baseline_timezone` | `Europe/London` |
 | `linux_baseline_locale` | `en_GB.UTF-8` |
 | `linux_baseline_ntp_pool` | `uk.pool.ntp.org` |
-| `linux_baseline_sudo_user` | `ansible_user` |
 
 ## Requirements
 
