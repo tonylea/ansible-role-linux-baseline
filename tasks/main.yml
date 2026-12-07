@@ -71,13 +71,3 @@
     owner: root
     group: root
     mode: "0644"
-
-- name: Give the login user passwordless sudo
-  ansible.builtin.copy:
-    dest: /etc/sudoers.d/{{ linux_baseline_sudo_user }}
-    content: |
-      {{ linux_baseline_sudo_user }} ALL=(ALL) NOPASSWD: ALL
-    owner: root
-    group: root
-    mode: "0440"
-    validate: visudo -cf %s

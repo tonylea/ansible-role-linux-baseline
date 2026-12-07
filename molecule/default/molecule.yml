@@ -23,10 +23,6 @@ platforms:
 
 provisioner:
   name: ansible
-  inventory:
-    host_vars:
-      debian-trixie:
-        linux_baseline_sudo_user: deploy
 
 verifier:
   name: ansible
