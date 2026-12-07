@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.0.0](https://github.com/tonylea/ansible-role-linux-baseline/compare/v1.1.0...v2.0.0) (2026-12-07)
+
+### ⚠ BREAKING CHANGES
+
+* the role no longer writes /etc/sudoers.d/<user>, and linux_baseline_sudo_user is
+  gone. Playbooks must supply a become password.
+
+### Features
+
+* stop giving the login user passwordless sudo ([942c78f](https://github.com/tonylea/ansible-role-linux-baseline/commit/942c78fc4dd86a4f9688c0ddaf9e1197ccb9303a))
+
 ## [1.1.0](https://github.com/tonylea/ansible-role-linux-baseline/compare/v1.0.1...v1.1.0) (2026-12-03)
 
 ### Features
