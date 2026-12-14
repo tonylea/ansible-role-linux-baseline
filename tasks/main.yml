@@ -71,3 +71,27 @@
     owner: root
     group: root
     mode: "0644"
+
+- name: Find the sudoers drop-ins that allow sudo without a password
+  ansible.builtin.find:
+    paths: /etc/sudoers.d
+    contains: '^[^#]*NOPASSWD'
+  register: passwordless_sudo_drop_ins
+
+- name: Remove the sudoers drop-ins that allow sudo without a password
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: absent
+  loop: "{{ passwordless_sudo_drop_ins.files }}"
+  loop_control:
+    label: "{{ item.path }}"
+
+- name: Read /etc/sudoers
+  ansible.builtin.slurp:
+    src: /etc/sudoers
+  register: sudoers
+
+- name: /etc/sudoers allows no sudo without a password
+  ansible.builtin.assert:
+    that: not (sudoers.content | b64decode | regex_search('(?m)^[^#]*NOPASSWD'))
+    fail_msg: /etc/sudoers holds a NOPASSWD rule, which this role does not edit out

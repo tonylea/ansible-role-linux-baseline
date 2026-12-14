@@ -8,6 +8,7 @@ Base setup for every Linux machine in the homelab:
 - Timezone `Europe/London` and locale `en_GB.UTF-8`.
 - Time kept by chrony from the UK NTP pool.
 - IPv6 off on every interface.
+- Passwordless sudo rules removed from `/etc/sudoers.d`, and the run fails if `/etc/sudoers` holds one.
 
 Tested on Debian trixie (Raspberry Pi OS).
 
