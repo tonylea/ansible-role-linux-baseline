@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.1.0](https://github.com/tonylea/ansible-role-linux-baseline/compare/v2.0.0...v2.1.0) (2026-12-14)
+
+### Features
+
+* remove passwordless sudo rules ([6003ed7](https://github.com/tonylea/ansible-role-linux-baseline/commit/6003ed7376b8272a69401a3a113489cb23ac1bd8))
+
 ## [2.0.0](https://github.com/tonylea/ansible-role-linux-baseline/compare/v1.1.0...v2.0.0) (2026-12-07)
 
 ### ⚠ BREAKING CHANGES
