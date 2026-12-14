@@ -111,3 +111,31 @@
     - name: IPv6 stays off after a reboot
       ansible.builtin.assert:
         that: ipv6_boot.stdout_lines | sort == ["net.ipv6.conf.all.disable_ipv6=1", "net.ipv6.conf.default.disable_ipv6=1"]
+
+    - name: Look for the passwordless sudo drop-in
+      ansible.builtin.stat:
+        path: /etc/sudoers.d/010_deploy-nopasswd
+      register: passwordless_drop_in
+
+    - name: The passwordless sudo drop-in is gone
+      ansible.builtin.assert:
+        that: not passwordless_drop_in.stat.exists
+
+    - name: Look for the drop-in that only mentions NOPASSWD in a comment
+      ansible.builtin.stat:
+        path: /etc/sudoers.d/README
+      register: commented_drop_in
+
+    - name: The drop-in that only mentions NOPASSWD in a comment is kept
+      ansible.builtin.assert:
+        that: commented_drop_in.stat.exists
+
+    - name: List the sudoers files with an active NOPASSWD rule
+      ansible.builtin.command: grep -rlE '^[^#]*NOPASSWD' /etc/sudoers /etc/sudoers.d
+      register: passwordless_files
+      changed_when: false
+      failed_when: passwordless_files.rc not in [0, 1]
+
+    - name: No sudoers file has an active NOPASSWD rule
+      ansible.builtin.assert:
+        that: passwordless_files.stdout_lines == []

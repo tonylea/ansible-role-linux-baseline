@@ -5,3 +5,22 @@
       ansible.builtin.user:
         name: deploy
         shell: /bin/bash
+
+    - name: Allow the login user sudo without a password, as Raspberry Pi Imager would
+      ansible.builtin.copy:
+        dest: /etc/sudoers.d/010_deploy-nopasswd
+        content: |
+          deploy ALL=(ALL) NOPASSWD: ALL
+        owner: root
+        group: root
+        mode: "0440"
+        validate: visudo -cf %s
+
+    - name: Leave a sudoers drop-in that only mentions NOPASSWD in a comment
+      ansible.builtin.copy:
+        dest: /etc/sudoers.d/README
+        content: |
+          # Rules that say NOPASSWD would let a user sudo without a password.
+        owner: root
+        group: root
+        mode: "0440"
