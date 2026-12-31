@@ -57,31 +57,6 @@
           - ansible_facts.services['chrony.service'].state == "running"
           - ansible_facts.services['systemd-timesyncd.service'].state | default('absent') != "running"
 
-    - name: Read apt's effective unattended-upgrades settings
-      ansible.builtin.command: apt-config dump
-      register: apt_config
-      changed_when: false
-
-    - name: Security updates run unattended and never reboot
-      ansible.builtin.assert:
-        that:
-          - >-
-            'APT::Periodic::Unattended-Upgrade "1";' in apt_config.stdout_lines
-          - >-
-            'APT::Periodic::Update-Package-Lists "1";' in apt_config.stdout_lines
-          - >-
-            'Unattended-Upgrade::Automatic-Reboot "false";' in apt_config.stdout_lines
-
-    - name: Ask apt what it would upgrade
-      ansible.builtin.apt:
-        upgrade: dist
-      check_mode: true
-      register: upgrade
-
-    - name: Nothing is left to upgrade
-      ansible.builtin.assert:
-        that: not upgrade.changed
-
     - name: Gather installed packages
       ansible.builtin.package_facts:
 
@@ -89,6 +64,34 @@
       ansible.builtin.assert:
         that: item in ansible_facts.packages
       loop: [nano, wget, iproute2]
+
+    - name: The unattended-upgrades package is not installed
+      ansible.builtin.assert:
+        that: "'unattended-upgrades' not in ansible_facts.packages"
+
+    - name: Look for the unattended-upgrades apt settings
+      ansible.builtin.stat:
+        path: "{{ item }}"
+      loop:
+        - /etc/apt/apt.conf.d/20auto-upgrades
+        - /etc/apt/apt.conf.d/52unattended-upgrades-no-reboot
+      register: unattended_upgrades_settings
+
+    - name: The unattended-upgrades apt settings are gone
+      ansible.builtin.assert:
+        that: not item.stat.exists
+      loop: "{{ unattended_upgrades_settings.results }}"
+      loop_control:
+        label: "{{ item.item }}"
+
+    - name: Read apt's effective periodic settings
+      ansible.builtin.command: apt-config dump
+      register: apt_config
+      changed_when: false
+
+    - name: Apt runs no periodic unattended upgrade
+      ansible.builtin.assert:
+        that: "'APT::Periodic::Unattended-Upgrade \"1\";' not in apt_config.stdout_lines"
 
     - name: Read the kernel's IPv6 settings
       ansible.builtin.slurp:

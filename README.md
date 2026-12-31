@@ -2,8 +2,8 @@
 
 Base setup for every Linux machine in the homelab:
 
-- Packages kept up to date, unused ones removed, and security updates installed unattended.
-  It never reboots on its own.
+- Packages installed, but never updated: patching is a separate, manual play.
+- `unattended-upgrades` and its apt settings removed.
 - `nano`, `wget` and `iproute2` installed.
 - Timezone `Europe/London` and locale `en_GB.UTF-8`.
 - Time kept by chrony from the UK NTP pool.
