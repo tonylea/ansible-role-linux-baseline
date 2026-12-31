@@ -37,7 +37,8 @@ The `ansible.posix` and `community.general` collections, pinned in `requirements
 ## Development
 
 Tests run with Molecule in a Debian trixie container running systemd, and check the machine's real state.
-Before converging, the test dry-runs the role (`--check`) on the fresh container; the dry run refreshes apt's package lists.
+Before converging, the test dry-runs the role (`--check`) on the fresh container.
+Every run, dry or real, first refreshes apt's package lists, since a fresh host has none; in a dry run, that refresh is the one change the role makes.
 
 ```sh
 pip install -r requirements-test.txt
