@@ -1,6 +1,6 @@
 {
   "name": "ansible-role-linux-baseline",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "description": "Base setup for every Linux machine",
   "private": true,
   "repository": {
