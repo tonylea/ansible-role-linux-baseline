@@ -1,32 +1,18 @@
-- name: Check whether the apt module can run in check mode
-  ansible.builtin.command:
-    argv:
-      - "{{ ansible_python.executable }}"
-      - -c
-      - import apt
-  register: linux_baseline_apt_module
-  check_mode: false
-  changed_when: false
-  failed_when: false
-
 - name: Refresh the package lists
   ansible.builtin.apt:
     update_cache: true
     cache_valid_time: 3600
   check_mode: false
-  when: not ansible_check_mode or linux_baseline_apt_module.rc == 0
 
 - name: Upgrade all packages
   ansible.builtin.apt:
     upgrade: dist
     autoremove: true
-  when: not ansible_check_mode or linux_baseline_apt_module.rc == 0
 
 - name: Install packages
   ansible.builtin.apt:
     name: "{{ linux_baseline_packages + ['chrony', 'locales', 'procps', 'unattended-upgrades'] }}"
     state: present
-  when: not ansible_check_mode or linux_baseline_apt_module.rc == 0
 
 - name: Find the sysctl command that the procps package provides
   ansible.builtin.stat:
