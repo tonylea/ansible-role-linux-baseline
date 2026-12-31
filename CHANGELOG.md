@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.1.1](https://github.com/tonylea/ansible-role-linux-baseline/compare/v2.1.0...v2.1.1) (2026-12-31)
+
+### Bug Fixes
+
+* probe for the apt module and the sysctl command before using them in check mode ([2e93556](https://github.com/tonylea/ansible-role-linux-baseline/commit/2e935564aab1bfac5bd2ebb21266adf1dccebbeb))
+* refresh the package lists in check mode so a fresh host can find its packages ([575677a](https://github.com/tonylea/ansible-role-linux-baseline/commit/575677ae0211d842975e1ce599153eeb5069a725))
+* skip the locale and chrony tasks in check mode until their packages exist ([922b791](https://github.com/tonylea/ansible-role-linux-baseline/commit/922b791e71496e0335fce2939aa99330b09c0c5c))
+
+### Documentation
+
+* say that CI dry-runs the role and that the dry run refreshes apt lists ([e348b67](https://github.com/tonylea/ansible-role-linux-baseline/commit/e348b674a7b798f9d09d4f5a388e155724020fe7))
+* say that every run refreshes apt lists first, as the dry run's one change ([ee03251](https://github.com/tonylea/ansible-role-linux-baseline/commit/ee03251fae260886f6aae3467794735df7ca557f))
+
 ## [2.1.0](https://github.com/tonylea/ansible-role-linux-baseline/compare/v2.0.0...v2.1.0) (2026-12-14)
 
 ### Features
