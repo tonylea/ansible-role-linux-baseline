@@ -1,7 +1,11 @@
-- name: Upgrade all packages
+- name: Refresh the package lists, which a dry run needs to find packages on a fresh host
   ansible.builtin.apt:
     update_cache: true
     cache_valid_time: 3600
+  check_mode: false
+
+- name: Upgrade all packages
+  ansible.builtin.apt:
     upgrade: dist
     autoremove: true
 
