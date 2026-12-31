@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.0.0](https://github.com/tonylea/ansible-role-linux-baseline/compare/v2.1.2...v3.0.0) (2026-12-31)
+
+### ⚠ BREAKING CHANGES
+
+* the role no longer runs a full upgrade, no longer
+  installs unattended-upgrades, and removes it, 20auto-upgrades and
+  52unattended-upgrades-no-reboot from hosts it already built. Patch these
+  hosts with the separate patch play.
+
+### Features
+
+* stop patching and remove unattended-upgrades ([4f0b878](https://github.com/tonylea/ansible-role-linux-baseline/commit/4f0b8789a86d6db548a2f5efdd582184f7dd22da))
+
 ## [2.1.2](https://github.com/tonylea/ansible-role-linux-baseline/compare/v2.1.1...v2.1.2) (2026-12-31)
 
 ### Bug Fixes
