@@ -1,24 +1,44 @@
+- name: Check whether the apt module can run in check mode
+  ansible.builtin.command:
+    argv:
+      - "{{ ansible_python.executable }}"
+      - -c
+      - import apt
+  register: linux_baseline_apt_module
+  check_mode: false
+  changed_when: false
+  failed_when: false
+
 - name: Refresh the package lists, which a dry run needs to find packages on a fresh host
   ansible.builtin.apt:
     update_cache: true
     cache_valid_time: 3600
   check_mode: false
+  when: not ansible_check_mode or linux_baseline_apt_module.rc == 0
 
 - name: Upgrade all packages
   ansible.builtin.apt:
     upgrade: dist
     autoremove: true
+  when: not ansible_check_mode or linux_baseline_apt_module.rc == 0
 
 - name: Install packages
   ansible.builtin.apt:
     name: "{{ linux_baseline_packages + ['chrony', 'locales', 'procps', 'unattended-upgrades'] }}"
     state: present
+  when: not ansible_check_mode or linux_baseline_apt_module.rc == 0
+
+- name: Find the sysctl command that the procps package provides
+  ansible.builtin.stat:
+    path: /usr/sbin/sysctl
+  register: sysctl_command
 
 - name: Turn off IPv6
   ansible.posix.sysctl:
     name: "{{ item }}"
     value: "1"
     sysctl_file: /etc/sysctl.d/90-ipv6.conf
+  when: not ansible_check_mode or sysctl_command.stat.exists
   loop:
     - net.ipv6.conf.all.disable_ipv6
     - net.ipv6.conf.default.disable_ipv6
