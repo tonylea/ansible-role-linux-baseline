@@ -23,10 +23,16 @@
   community.general.timezone:
     name: "{{ linux_baseline_timezone }}"
 
+- name: Find the locale list that the locales package provides
+  ansible.builtin.stat:
+    path: /etc/locale.gen
+  register: locale_list
+
 - name: Generate the locale
   community.general.locale_gen:
     name: "{{ linux_baseline_locale }}"
     state: present
+  when: not ansible_check_mode or locale_list.stat.exists
 
 # Debian trixie keeps the locale in /etc/locale.conf; systemd links /etc/default/locale to it at every boot.
 - name: Set the default locale
@@ -38,6 +44,11 @@
     group: root
     mode: "0644"
 
+- name: Find the configuration directory that the chrony package provides
+  ansible.builtin.stat:
+    path: /etc/chrony
+  register: chrony_config_dir
+
 - name: Configure chrony
   ansible.builtin.template:
     src: chrony.conf.j2
@@ -45,6 +56,7 @@
     owner: root
     group: root
     mode: "0644"
+  when: not ansible_check_mode or chrony_config_dir.stat.exists
   notify: Restart chrony
 
 - name: Keep time with chrony
@@ -52,6 +64,7 @@
     name: chrony
     enabled: true
     state: started
+  when: not ansible_check_mode or chrony_config_dir.stat.exists
 
 - name: Turn on unattended security updates
   ansible.builtin.copy:
